@@ -14,7 +14,7 @@
     "openai-compatible",
     "models"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "scripts": {
     "test": "node --import ./test-support/pi-stub.mjs --test"
   },
