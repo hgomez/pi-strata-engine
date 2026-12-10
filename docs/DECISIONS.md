@@ -234,3 +234,22 @@ the workflow documented in AGENTS.md ("Workflow: every change lands through a
 PR") is enforced by the platform, not just by convention. Solo merges stay
 possible (0 required approvals). The protection is repository configuration,
 not code: nothing in `strata.js` or `credentials.js` depends on it.
+
+## 16. CI runs the test suite on Node 22.x and 24.x
+
+**Context.** With `main` protected (decision 15) every change lands through a
+PR, but nothing ran the suite automatically: "npm test stays green" relied on
+each contributor remembering to run it.
+
+**Decision.** `.github/workflows/ci.yml` runs `npm test` on a `22.x`/`24.x`
+matrix for every pull request and on pushes to `main`. There is deliberately
+**no install step**: the peer dependency `@earendil-works/pi-coding-agent` is
+provided by pi at runtime and doubled by the test stub, so CI runs the exact
+same zero-dependency command as locally. Node 22.x is the floor because
+`test-support/pi-stub.mjs` uses `registerHooks` from `node:module`
+(Node >= 22.15 / 23.5). The test job is a required status check on `main`.
+
+**Consequences.** A PR cannot be merged with a red check. Do not add a build
+or lint step "because CI exists" — the project has none by design (AGENTS.md,
+"Quick start"). Bumping the Node floor requires a matching change in the
+matrix and in the stub's documented requirement.
