@@ -196,6 +196,7 @@ slashes, and never doubles `/v1`.
 resolution, no host check — a remote server works as long as its `baseUrl` is
 reachable and authenticated).
 
+
 ## 14. Tests without network or pi package: stub via resolver hook
 
 **Context.** The peer dependency `@earendil-works/pi-coding-agent` is not
@@ -214,3 +215,22 @@ not pi's own file parsing (covered by pi's tests); the real reader is
 exercised end to end by running the extension under pi. The stub must stay
 outside `test/` (every file under `test/` is a test file for the Node
 runner).
+
+## 15. `main` is protected: every change lands through a PR
+
+**Context.** The repository had no branch protection; the scanner
+(getplumber) flagged `ISSUE-501: Branch main is not protected`. With a
+single maintainer, a protection rule that demands an approving review would
+block every merge (GitHub does not let you approve your own PR).
+
+**Decision.** `main` is protected via the GitHub API: pull requests are
+required to land, **including for the admin** (`enforce_admins: true`), with
+`required_approving_review_count: 0`; force pushes and branch deletion are
+refused. Every change goes through a branch and a PR (`gh pr create` /
+`gh pr merge`), with `npm test` green before committing.
+
+**Consequences.** A direct `git push origin main` is rejected by GitHub —
+the workflow documented in AGENTS.md ("Workflow: every change lands through a
+PR") is enforced by the platform, not just by convention. Solo merges stay
+possible (0 required approvals). The protection is repository configuration,
+not code: nothing in `strata.js` or `credentials.js` depends on it.
