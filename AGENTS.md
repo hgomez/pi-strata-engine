@@ -73,6 +73,12 @@ add it as a dependency.
 
 ## Conventions
 
+- **Every `uses:` in `.github/workflows/` is pinned by 40-character commit
+  SHA**, with the release tag in a trailing comment (`# v5`). Plumber exempts
+  first-party `actions/*` by default, but this repo pins everything anyway
+  (docs/DECISIONS.md, decision 18). Bumping an action means resolving the new
+  tag to its commit SHA (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`)
+  in the same change.
 - **ESM only**, no TypeScript, no transpilation.
 - **Comments in English** in the code; **README and docs in English** too.
 - The named exports of `strata.js` (`normalizeBaseUrl`, `toPiModel`,

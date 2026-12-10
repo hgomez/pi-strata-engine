@@ -277,3 +277,24 @@ bumping it means resolving the new release tag to its commit SHA and
 updating the comment. The plumber job is **not** a required status check
 (only the test matrix is, decision 16) — but since the default gate fails on
 any finding, a red plumber run still blocks a healthy merge in practice.
+
+## 18. Every workflow `uses:` is pinned by commit SHA, first-party included
+
+**Context.** Plumber's `actionsMustBePinnedByCommitSha` control exempts
+first-party `actions/*` and `github/*` by default, so `actions/checkout@v5`
+and `actions/setup-node@v5` passed the scan while still being floating tags —
+a mutable ref that could be moved upstream. The maintainer asked for all
+`uses:` to be pinned, not just the third-party ones.
+
+**Decision.** Every `uses:` in `.github/workflows/` references a 40-character
+commit SHA with the release tag in a trailing comment (`# v5`). Current pins:
+`actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09` (v5),
+`actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444` (v5),
+`getplumber/plumber@45d0888f0d89a86373de6bbf4958aa7010b7e8ca` (v0.7.32).
+
+**Consequences.** No workflow reference can move under us. Bumping an action
+is a deliberate change: resolve the new tag to its commit SHA
+(`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`), update the pin and
+the comment in the same PR. `plumber analyze` stays at 100/100 — SHA pinning
+also feeds its ISSUE-707/708 checks (the SHA must exist upstream and match
+the comment).
