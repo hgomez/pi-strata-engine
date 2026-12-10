@@ -1,0 +1,19 @@
+# mise.toml — Mise is the entrypoint of DevEx (humans) and AgentEx (agents).
+#
+# - Every tool this repo uses is installed here, pinned to an exact version.
+# - Every operation a human or an agent may run in this repo exists as a task
+#   file under .mise/tasks/ and is documented with a usage spec
+#   (https://usage.jdx.dev). Start with `mise tasks`, then
+#   `mise run <task> --help` for each one's spec.
+#
+# The GitHub workflows in .github/workflows/ stay as they are (setup-node
+# matrix, pinned plumber action): CI is not a human/agent operation, it is the
+# contract those operations must keep green.
+[tools]
+# Exact pins only — no partial versions. Bump a pin deliberately, in the same
+# change as whatever it pairs with (workflow SHA pins, tests): AGENTS.md,
+# Conventions.
+node = "24.23.0" # dev default; CI still covers the 22.x floor (the test stub needs Node >= 22.15)
+gh = "2.106.1"
+pi = "1.9.0" # host harness, used by `mise try`
+"github:getplumber/plumber" = "0.7.32" # same release .github/workflows/plumber.yml pins by SHA (# v0.7.32)

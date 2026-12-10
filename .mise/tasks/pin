@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Resolve a git tag to its 40-character commit SHA, for pinning uses: in .github/workflows/ (AGENTS.md, Conventions)"
+#USAGE arg "<repo>" help="Repository as owner/name, e.g. actions/checkout"
+#USAGE arg "<tag>" help="Release tag the SHA must point at, e.g. v5"
+set -euo pipefail
+
+sha=$(gh api "repos/${usage_repo?}/commits/${usage_tag?}" --jq .sha)
+echo "${sha} # ${usage_tag?}"

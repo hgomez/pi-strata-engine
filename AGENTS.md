@@ -8,9 +8,18 @@ behavior.
 
 ## Quick start
 
+**Mise is the entrypoint of DevEx and AgentEx**: every tool this repo uses is
+installed by [`mise.toml`](mise.toml), pinned to an exact version, and every
+operation lives in a task file under [`.mise/tasks/`](.mise/tasks), described
+with a [usage](https://usage.jdx.dev) spec. `mise tasks` lists them; each one
+prints its own help with `mise run <task> --help`.
+
 ```bash
-npm test                          # node --import ./test-support/pi-stub.mjs --test
-pi -e ./pi-strata-engine          # try without installing
+mise setup                        # trust the project + install the pinned tools (once)
+mise test                         # node --import ./test-support/pi-stub.mjs --test
+mise try                          # launch pi with the extension, without installing
+mise run plumber                  # the CI/CD security analysis, at 100/100
+mise ci                           # everything CI runs, locally
 ```
 
 There is no build and no lint: the project is plain JavaScript ESM, tested
@@ -26,8 +35,8 @@ CI has two workflows (see docs/DECISIONS.md, decisions 16 and 17):
   CI/CD security analysis (the action, pinned by commit SHA) on every PR and
   on `main`: branch protection, action pinning, permissions blocks, SARIF in
   Code Scanning. Keep it at 100/100 — run it locally before pushing a
-  workflow change: `plumber analyze` (binary from
-  [releases](https://github.com/getplumber/plumber/releases)).
+  workflow change: `mise run plumber` (mise installs the pinned
+  [Plumber](https://github.com/getplumber/plumber/releases) binary).
 
 ## Layout
 
@@ -38,6 +47,8 @@ CI has two workflows (see docs/DECISIONS.md, decisions 16 and 17):
 | `test/strata.test.js` | Test suite (Node runner). Every file under `test/` is treated as a test — keep helpers out of it |
 | `test-support/pi-stub.mjs` | Doubles the peer dependency `@earendil-works/pi-coding-agent` via a resolver hook (`registerHooks`): `getAgentDir`, `readStoredCredential`, `getShellConfig`. Deliberately outside `test/` |
 | `package.json` | `pi.extensions` field = `["./strata.js"]`; published `files`: `strata.js`, `credentials.js`, `README.md` |
+| `mise.toml` | The DevEx/AgentEx entrypoint: every repo tool (`node`, `gh`, `pi`, `github:getplumber/plumber`), pinned to an exact version |
+| `.mise/tasks/` | Mise task files — every repo operation: `setup`, `test`, `plumber`, `ci`, `try`, `branch`, `pr:open`, `pr:merge`, `pin`. Each carries `#MISE`/`#USAGE` headers ([usage spec](https://usage.jdx.dev)) |
 
 The peer dependency `@earendil-works/pi-coding-agent` is **not installed** in
 this repo (pi provides it at runtime) — that is the test stub's job. Do not
@@ -73,12 +84,19 @@ add it as a dependency.
 
 ## Conventions
 
+- **Mise is the entrypoint of DevEx and AgentEx.** Every tool the repo uses
+  is installed by `mise.toml`, pinned to an **exact** version; every
+  operation a human or an agent may run in the repo exists as a task file in
+  `.mise/tasks/`, described with a `usage` spec (`mise run <task> --help`).
+  A new operation without a task file does not land; bumping a pin is a
+  deliberate, tested change. The GitHub workflows are the *contract* those
+  operations keep green, not operations themselves — they stay as they are.
 - **Every `uses:` in `.github/workflows/` is pinned by 40-character commit
   SHA**, with the release tag in a trailing comment (`# v5`). Plumber exempts
   first-party `actions/*` by default, but this repo pins everything anyway
   (docs/DECISIONS.md, decision 18). Bumping an action means resolving the new
-  tag to its commit SHA (`gh api repos/<owner>/<repo>/commits/<tag> --jq .sha`)
-  in the same change.
+  tag to its commit SHA — `mise run pin <owner/repo> <tag>` — in the same
+  change.
 - **ESM only**, no TypeScript, no transpilation.
 - **Comments in English** in the code; **README and docs in English** too.
 - The named exports of `strata.js` (`normalizeBaseUrl`, `toPiModel`,
@@ -98,17 +116,18 @@ add it as a dependency.
 push, no deletion — see docs/DECISIONS.md, decision 15). Never commit
 straight to `main`:
 
-1. Branch from `main`: `git checkout -b <type>/<short-description>`
-   (`fix/...`, `feat/...`, `docs/...`, `test/...`).
-2. Make the change, then `npm test` — it must stay green before committing
+1. Branch from `main`: `mise run branch <type> <short-description>`
+   (`fix/...`, `feat/...`, `docs/...`, `test/...`; the task switches to an
+   up-to-date `main` first).
+2. Make the change, then `mise test` — it must stay green before committing
    (CI re-runs it on the PR; do not merge with a red check). A workflow
-   change must also keep `plumber analyze` at 100/100 locally.
+   change must also keep `mise run plumber` at 100/100 locally.
 3. Commit on the branch with a clear message; one branch per change.
-4. Push the branch and open a PR: `gh pr create` targeting `main`, with a
-   description of the change (and a reference to the relevant decision in
+4. Open a PR: `mise run pr:open "<title>" --body "<description>"` (pushes
+   the branch, targets `main`; reference the relevant decision in
    docs/DECISIONS.md when behavior changes).
-5. Merge with `gh pr merge`; the PR description explains the change, the
-   tests lock the behavior in.
+5. Merge with `mise run pr:merge`; the PR description explains the change,
+   the tests lock the behavior in.
 
 A direct `git push origin main` is rejected by GitHub — that is the point.
 

@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Mise is the DevEx/AgentEx entrypoint**: `mise.toml` installs every repo
+  tool pinned to an exact version (`node`, `gh`, `pi`,
+  `github:getplumber/plumber`), and every repo operation lives in a task
+  file under `.mise/tasks/` with a [usage](https://usage.jdx.dev) spec:
+  `setup`, `test`, `plumber`, `ci`, `try`, `branch`, `pr:open`, `pr:merge`,
+  `pin`.
+
 ## [0.1.0] - 2026-12-10
 
 First release: the Strata provider for the Pi coding agent.

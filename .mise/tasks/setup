@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Trust this project and install every pinned tool from mise.toml"
+set -euo pipefail
+
+mise trust .
+mise install

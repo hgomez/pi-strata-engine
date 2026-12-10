@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Run locally everything CI runs: the test suite, then plumber analyze"
+#MISE depends=["test", "plumber"]
+
+echo "Local CI checks passed."
