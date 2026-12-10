@@ -73,6 +73,24 @@ add it as a dependency.
   `test/strata.test.js`; test payload shapes follow Strata's
   `terminal/serve/server.py` (see the `strataModelsPayload` fixture).
 
+## Workflow: every change lands through a PR
+
+`main` is a **protected branch** (PR required, admins included; no force
+push, no deletion — see docs/DECISIONS.md, decision 15). Never commit
+straight to `main`:
+
+1. Branch from `main`: `git checkout -b <type>/<short-description>`
+   (`fix/...`, `feat/...`, `docs/...`, `test/...`).
+2. Make the change, then `npm test` — it must stay green before committing.
+3. Commit on the branch with a clear message; one branch per change.
+4. Push the branch and open a PR: `gh pr create` targeting `main`, with a
+   description of the change (and a reference to the relevant decision in
+   docs/DECISIONS.md when behavior changes).
+5. Merge with `gh pr merge`; the PR description explains the change, the
+   tests lock the behavior in.
+
+A direct `git push origin main` is rejected by GitHub — that is the point.
+
 ## Commands exposed in pi
 
 - `/strata-status` — shows the loaded model (or the error when the server is
