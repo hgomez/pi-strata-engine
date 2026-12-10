@@ -1,0 +1,14 @@
+# Plumber policy overlay (extends the built-in baseline; only what changes).
+# See https://getplumber.io/docs/cli/configuration
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    branchMustBeProtected:
+      # Only `main` is protected (docs/DECISIONS.md, decision 15). The
+      # baseline also expects `release/*`, `production`, `dev` to be
+      # protected, which would flag every short-lived work branch named
+      # `release/...`; this repo protects main exclusively.
+      namePatterns:
+        - main
