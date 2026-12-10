@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Push the current branch and open a PR against main (AGENTS.md workflow, step 4)"
+#USAGE arg "<title>" help="PR title"
+#USAGE flag "-b --body <body>" help="PR description text"
+#USAGE flag "-d --draft" help="Open the PR as a draft"
+set -euo pipefail
+
+git push -u origin HEAD
+
+args=(pr create --base main --title "${usage_title?}")
+if [ -n "${usage_body:-}" ]; then args+=(--body "${usage_body:?}"); fi
+if [ -n "${usage_draft:-}" ]; then args+=(--draft); fi
+exec gh "${args[@]}"

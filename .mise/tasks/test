@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Run the test suite (node:test + node:assert/strict; never touches ~/.pi/agent)"
+#USAGE arg "[filters]" var=#true help="Extra arguments forwarded to node --test (e.g. test/strata.test.js or --test-name-pattern=NAME)"
+set -euo pipefail
+
+if [ -n "${usage_filters:-}" ]; then
+  eval "filters=($usage_filters)"
+  exec node --import ./test-support/pi-stub.mjs --test "${filters[@]}"
+fi
+exec node --import ./test-support/pi-stub.mjs --test

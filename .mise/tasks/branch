@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Create a work branch from an up-to-date main, per the AGENTS.md naming convention"
+#USAGE arg "<type>" help="Branch type" {
+#USAGE   choices "fix" "feat" "docs" "test"
+#USAGE }
+#USAGE arg "<short-description>" help="Short kebab-case description, e.g. fix-status-timeout"
+set -euo pipefail
+
+git switch main
+git pull --ff-only origin main
+git checkout -b "${usage_type?}/${usage_short_description?}"

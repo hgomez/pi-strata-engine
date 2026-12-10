@@ -100,8 +100,12 @@ vision), or the error if the server is unreachable.
 ## Tests
 
 ```bash
-npm test
+mise run test   # or npm test
 ```
+
+Every operation this repo offers (tests, Plumber analysis, PR workflow, …)
+is a [Mise](https://mise.jdx.dev) task with a documented usage spec —
+`mise tasks` to list them, `mise run <task> --help` for details.
 
 ## License
 

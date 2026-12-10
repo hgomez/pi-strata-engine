@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Run the Plumber CI/CD security analysis; must stay 100/100 before pushing a workflow change"
+#USAGE arg "[command]" help="Plumber command to run" {
+#USAGE   choices "analyze"
+#USAGE   default "analyze"
+#USAGE }
+set -euo pipefail
+
+exec plumber "${usage_command:-analyze}"

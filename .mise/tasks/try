@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Launch pi with this extension loaded from the working tree, without installing it"
+#USAGE arg "[pi_args]" var=#true help="Extra arguments forwarded to pi"
+set -euo pipefail
+
+if [ -n "${usage_pi_args:-}" ]; then
+  eval "pi_args=($usage_pi_args)"
+  exec pi -e ./pi-strata-engine "${pi_args[@]}"
+fi
+exec pi -e ./pi-strata-engine

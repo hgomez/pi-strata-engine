@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Merge the PR of the current branch (or one given by number) with gh"
+#USAGE arg "[number]" help="PR number; defaults to the PR of the current branch"
+#USAGE flag "--squash" negate="--no-squash" default=#true help="Squash-merge (default); pass --no-squash to keep the branch history"
+set -euo pipefail
+
+args=(pr merge)
+if [ -n "${usage_number:-}" ]; then args+=("${usage_number:?}"); fi
+if [ "${usage_squash:-false}" = "true" ]; then args+=(--squash); fi
+exec gh "${args[@]}"
