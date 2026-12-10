@@ -1,0 +1,32 @@
+{
+  "name": "pi-strata-engine",
+  "version": "0.1.0",
+  "description": "Strata provider for the Pi Coding Agent: live model discovery from the upstream (non-forked) Strata engine",
+  "type": "module",
+  "main": "strata.js",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "pi-extensions",
+    "strata",
+    "local-llm",
+    "openai-compatible",
+    "models"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --import ./test-support/pi-stub.mjs --test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./strata.js"]
+  },
+  "files": [
+    "strata.js",
+    "credentials.js",
+    "README.md"
+  ]
+}
