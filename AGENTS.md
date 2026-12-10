@@ -16,6 +16,11 @@ pi -e ./pi-strata-engine          # try without installing
 There is no build and no lint: the project is plain JavaScript ESM, tested
 with Node's built-in runner (`node:test` + `node:assert/strict`).
 
+CI (`.github/workflows/ci.yml`) runs `npm test` on Node 22.x and 24.x for
+every PR and on `main`; the test job is a required status check (see
+docs/DECISIONS.md, decision 16). Node 22.x is the floor: the test stub uses
+`registerHooks` from `node:module` (Node >= 22.15).
+
 ## Layout
 
 | File | Role |
@@ -81,7 +86,8 @@ straight to `main`:
 
 1. Branch from `main`: `git checkout -b <type>/<short-description>`
    (`fix/...`, `feat/...`, `docs/...`, `test/...`).
-2. Make the change, then `npm test` — it must stay green before committing.
+2. Make the change, then `npm test` — it must stay green before committing
+   (CI re-runs it on the PR; do not merge with a red check).
 3. Commit on the branch with a clear message; one branch per change.
 4. Push the branch and open a PR: `gh pr create` targeting `main`, with a
    description of the change (and a reference to the relevant decision in

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 22.x is the lowest version the suite supports: test-support/pi-stub.mjs
+        # uses `registerHooks` from node:module (Node >= 22.15 / 23.5).
+        node: ["22.x", "24.x"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      # No install step on purpose: the peer dependency
+      # @earendil-works/pi-coding-agent is provided by pi at runtime and doubled
+      # by the test stub (see AGENTS.md). `npm test` runs with zero dependencies.
+      - run: npm test
