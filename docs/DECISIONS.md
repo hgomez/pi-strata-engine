@@ -298,3 +298,21 @@ is a deliberate change: resolve the new tag to its commit SHA
 the comment in the same PR. `plumber analyze` stays at 100/100 — SHA pinning
 also feeds its ISSUE-707/708 checks (the SHA must exist upstream and match
 the comment).
+
+## 19. `.plumber.yaml` scopes `branchMustBeProtected` to `main`
+
+**Context.** Plumber's baseline `branchMustBeProtected` expects `main`,
+`master`, `release/*`, `production` and `dev` to be protected. The
+`release/v0.1.0` work branch matched `release/*` and failed the CI gate
+(ISSUE-501) even though the repository deliberately protects `main` only
+(decision 15).
+
+**Decision.** A `.plumber.yaml` overlay (extends `plumber:default`, per the
+CLI's recommended overlay mode) narrows `branchMustBeProtected.namePatterns`
+to `main`. Every other control keeps its baseline default.
+
+**Consequences.** Work branches named `release/...` (or any other name) no
+longer need protection; `main` still does. If the repository ever protects
+more branches, widen `namePatterns` in the same change. The overlay must stay
+minimal — an overlay that re-lists unchanged baseline settings defeats the
+point of the overlay mode.
