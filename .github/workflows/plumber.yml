@@ -1,0 +1,27 @@
+name: Plumber
+
+# CI/CD security analysis of the workflows and repository configuration
+# (getplumber: branch protection, action pinning, permissions, ...).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  # SARIF upload to Code Scanning (free on public repos).
+  security-events: write
+
+jobs:
+  plumber:
+    name: plumber
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # Pinned by commit SHA, per the action's own recommendation
+      # (Plumber ISSUE-701): v0.7.32.
+      - uses: getplumber/plumber@45d0888f0d89a86373de6bbf4958aa7010b7e8ca # v0.7.32
+        with:
+          score-push: false

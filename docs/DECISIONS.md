@@ -253,3 +253,27 @@ same zero-dependency command as locally. Node 22.x is the floor because
 or lint step "because CI exists" — the project has none by design (AGENTS.md,
 "Quick start"). Bumping the Node floor requires a matching change in the
 matrix and in the stub's documented requirement.
+
+## 17. Plumber CI/CD security analysis runs in CI
+
+**Context.** The repository's security posture (branch protection, action
+pinning, permissions blocks) was checked by hand — and the first manual run
+of the Plumber CLI flagged two issues in `ci.yml` itself (ISSUE-307:
+checkout persisted credentials; ISSUE-801: no `permissions:` block). Nothing
+would have caught a regression.
+
+**Decision.** `.github/workflows/plumber.yml` runs the Plumber GitHub Action
+(`getplumber/plumber`, **pinned by commit SHA** — v0.7.32 — per the action's
+own recommendation and Plumber's ISSUE-701 control) on every PR and on
+pushes to `main`, with `contents: read` + `security-events: write` (SARIF
+into Code Scanning) and `score-push: false`. `ci.yml` was fixed in the same
+change so the repo starts at 100/100. No `min-score` gate is set: the
+default 100-point gate already fails on any finding, which is the intent —
+a workflow change that regresses the score fails the PR.
+
+**Consequences.** Workflow changes must keep `plumber analyze` at 100/100
+locally before pushing (AGENTS.md). The action is pinned by SHA, not tag;
+bumping it means resolving the new release tag to its commit SHA and
+updating the comment. The plumber job is **not** a required status check
+(only the test matrix is, decision 16) — but since the default gate fails on
+any finding, a red plumber run still blocks a healthy merge in practice.

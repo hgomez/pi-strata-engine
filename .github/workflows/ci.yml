@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: the test job reads the checkout and runs npm test; it needs
+# no write access (Plumber ISSUE-801).
+permissions:
+  contents: read
+
 jobs:
   test:
     name: test (node ${{ matrix.node }})
@@ -16,6 +21,9 @@ jobs:
         node: ["22.x", "24.x"]
     steps:
       - uses: actions/checkout@v5
+        with:
+          # No step pushes or reads git credentials here (Plumber ISSUE-307).
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
