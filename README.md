@@ -15,7 +15,7 @@ server side beyond Strata itself.
 ## Installation (from the GitHub repository)
 
 ```bash
-pi install git:github.com/YOUR_ACCOUNT/pi-strata-engine
+pi install git:github.com/hgomez/pi-strata-engine
 ```
 
 For a local install:
