@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.1] - 2026-12-28
 
 ### Added
 
@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   file under `.mise/tasks/` with a [usage](https://usage.jdx.dev) spec:
   `setup`, `test`, `plumber`, `ci`, `try`, `branch`, `pr:open`, `pr:merge`,
   `pin`.
+
+### Changed
+
+- **Pins bumped to latest**: `pi` 1.12.0, `github:getplumber/plumber`
+  0.7.40, `gh` 2.108.0, `node` 24.24.0; workflow actions bumped to
+  `actions/checkout` v7.0.1 and `actions/setup-node` v7.2.0 (SHAs resolved
+  with `mise run pin`, decision 18).
+
+## [Unreleased]
 
 ## [0.1.0] - 2026-12-10
 
