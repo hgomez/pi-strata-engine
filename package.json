@@ -1,6 +1,6 @@
 {
   "name": "pi-strata-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strata provider for the Pi Coding Agent: live model discovery from the upstream (non-forked) Strata engine",
   "type": "module",
   "main": "strata.js",

@@ -13,7 +13,7 @@
 # Exact pins only — no partial versions. Bump a pin deliberately, in the same
 # change as whatever it pairs with (workflow SHA pins, tests): AGENTS.md,
 # Conventions.
-node = "24.23.0" # dev default; CI still covers the 22.x floor (the test stub needs Node >= 22.15)
-gh = "2.106.1"
+node = "24.24.0" # dev default; CI still covers the 22.x floor (the test stub needs Node >= 22.15)
+gh = "2.108.0"
 pi = "1.12.0" # host harness, used by `mise try`
 "github:getplumber/plumber" = "0.7.40" # same release .github/workflows/plumber.yml pins by SHA (# v0.7.40)
