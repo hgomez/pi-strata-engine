@@ -15,5 +15,5 @@
 # Conventions.
 node = "24.23.0" # dev default; CI still covers the 22.x floor (the test stub needs Node >= 22.15)
 gh = "2.106.1"
-pi = "1.9.0" # host harness, used by `mise try`
-"github:getplumber/plumber" = "0.7.32" # same release .github/workflows/plumber.yml pins by SHA (# v0.7.32)
+pi = "1.12.0" # host harness, used by `mise try`
+"github:getplumber/plumber" = "0.7.40" # same release .github/workflows/plumber.yml pins by SHA (# v0.7.40)
